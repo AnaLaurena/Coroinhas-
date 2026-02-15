@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Coroinha</title>
+
+    <link rel="icon" type="image/jpg" href="https://i.ibb.co/4w69gtD6/ea428a37ebc052beaa8f401c4582613c.jpg">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/4w69gtD6/ea428a37ebc052beaa8f401c4582613c.jpg">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Portal do Coroinha">
+
+    <style>
+        :root {
+            --primary: #b30000;
+            --bg: #f4f4f4;
+        }
+
+        body { font-family: sans-serif; background-color: var(--bg); margin: 0; padding: 0; }
+
+        .header-main {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .container { padding: 15px; max-width: 500px; margin: auto; }
+        .hidden { display: none !important; }
+
+        /* TELA INICIAL */
+        #pagina-inicial { text-align: center; }
+        .img-capa { width: 100%; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); border: 3px solid white; }
+        
+        .btn-main {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-checklist { background-color: var(--primary); }
+        .btn-dicionario { background-color: #444; }
+
+        /* BOTÃO VOLTAR */
+        .btn-voltar {
+            background: #ddd;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* ESTILO CHECKLIST */
+        .secao-titulo {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            border-radius: 10px 10px 0 0;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .card-check { background: white; padding: 10px; border-radius: 0 0 10px 10px; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .item-check { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; font-size: 1rem; }
+        .item-check:last-child { border-bottom: none; }
+        .item-check input { margin-right: 15px; width: 22px; height: 22px; accent-color: var(--primary); }
+        
+        .box-info { background: #e3f2fd; border-left: 5px solid #2196f3; padding: 12px; font-size: 0.9rem; margin-top: 10px; border-radius: 5px; color: #0d47a1; }
+        .box-alerta { background: #fff3e0; border-left: 5px solid #ff9800; padding: 12px; font-size: 0.9rem; margin-top: 10px; border-radius: 5px; color: #e65100; }
+        
+        .img-instrucao { width: 100%; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ddd; }
+        .legenda-foto { font-weight: bold; color: var(--primary); display: block; margin-bottom: 5px; text-align: center; }
+
+        /* ESTILO DICIONÁRIO */
+        .galeria { display: flex; flex-direction: column; gap: 20px; }
+        .img-dic { width: 100%; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+        /* RODAPÉ */
+        .footer-paroquia {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            padding: 20px 0;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-main">PARÓQUIA SANTA ROSA DE LIMA</div>
+
+<div class="container">
+    
+    <div id="pagina-inicial">
+        <img src="https://i.ibb.co/G4ZP4jLx/7bb13832e3664194f68cc23e29281574.jpg" class="img-capa">
+        <button class="btn-main btn-checklist" onclick="abrirSecao('checklist')">CHECKLIST</button>
+        <button class="btn-main btn-dicionario" onclick="abrirSecao('dicionario')">DICIONÁRIO DA MISSA</button>
+    </div>
+
+    <div id="secao-checklist" class="hidden">
+        <button class="btn-voltar" onclick="voltarInicio()">← VOLTAR AO INÍCIO</button>
+        <h2 style="text-align:center; color:var(--primary);">Checklist do Coroinha</h2>
+        <div id="conteudo-checklist"></div>
+    </div>
+
+    <div id="secao-dicionario" class="hidden">
+        <button class="btn-voltar" onclick="voltarInicio()">← VOLTAR AO INÍCIO</button>
+        <h2 style="text-align:center; color:var(--primary);">Dicionário Litúrgico</h2>
+        <div class="galeria">
+            <img class="img-dic" src="https://i.ibb.co/hJLNRZVM/60f16e547bde9649fc76866de249eb24.jpg">
+            <img class="img-dic" src="https://i.ibb.co/7J7dh68Y/1810dbc47a186ca5d1f03dfd9d7cd056.jpg">
+            <img class="img-dic" src="https://i.ibb.co/JNhf3f5/61bb224d147f1649734d777ffc6a2a64.jpg">
+            <img class="img-dic" src="https://i.ibb.co/hF5gRJhg/114808620cff677a10d878896853cb05.jpg">
+            <img class="img-dic" src="https://i.ibb.co/JWJH8rQk/9a929d23f52b01f636b342017d2a9d35.jpg">
+            <img class="img-dic" src="https://i.ibb.co/YFMD17c7/813a1c4de5d22d7c245db10e59fbedff.jpg">
+            <img class="img-dic" src="https://i.ibb.co/XfNT3V4B/883b63ef49aa2177efd52e9cefcf4791.jpg">
+            <img class="img-dic" src="https://i.ibb.co/6JJZDc1C/233efb6e372e5849d25a804e78211796.jpg">
+            <img class="img-dic" src="https://i.ibb.co/JRnvV0B7/4d3c4d77615c986583e851c723a3d09e.jpg">
+            <img class="img-dic" src="https://i.ibb.co/LXM1QJK/d05ac5f7ff7fd21e8cb38adc9defe848.jpg">
+            <img class="img-dic" src="https://i.ibb.co/My5hgP6K/ab7e3b1715321b48bc09a910a04736af.jpg">
+            <img class="img-dic" src="https://i.ibb.co/5gDwCRn8/b89c409771f24c97f072474e8e5c45f2.jpg">
+            <img class="img-dic" src="https://i.ibb.co/67W0Gn7R/e5f079fadae55a263b5ccfac8aa388c9.jpg">
+            <img class="img-dic" src="https://i.ibb.co/ds3yLKhP/3fe7a32f5b7223654183698a0494f32d.jpg">
+            <img class="img-dic" src="https://i.ibb.co/bgNmJ5W8/46dc70df1025124312ea1d98a62ebd5c.jpg">
+            <img class="img-dic" src="https://i.ibb.co/VWQhht7v/eac3339499e1ed6f0de155408f19f04b.jpg">
+            <img class="img-dic" src="https://i.ibb.co/NgB05bkH/71debf3b94f81d1f5d84532679572830.jpg">
+            <img class="img-dic" src="https://i.ibb.co/Swk8ZNGJ/a2387397b7f1406491218026d55cca93.jpg">
+        </div>
+    </div>
+
+    <div class="footer-paroquia">Paróquia Santa Rosa De Lima</div>
+</div>
+
+<script>
+    const bancoDadosChecklist = [
+        {
+            titulo: "🟢 Chegada na Igreja",
+            itens: ["Cumprimentar o cerimoniário", "Perguntar qual será minha função", "Ajudar a arrumar as coisas da missa"],
+            info: "A principal função do coroinha é antes da missa e depois, ajudando a arrumar e guardar tudo."
+        },
+        {
+            titulo: "📖 Missal Romano",
+            fotos: ["https://i.ibb.co/d4GgwysT/IMG-20260201-WA0002.jpg", "https://i.ibb.co/kVL0TWGV/IMG-20260201-WA0001.jpg"],
+            itens: ["Missal está correto e no lugar?", "Missa do dia certa", "Prefácio correto (conferir letrinha pequena)", "Página certa marcada", "Oração Eucarística escolhida", "Rito da Comunhão conferido", "Livro da Oração dos Fiéis na credência"],
+            alerta: "Verifique se é uma celebração especial e se precisará de algo extra no missal."
+        },
+        {
+            titulo: "🍷 Credência: Cálice",
+            foto: "https://i.ibb.co/whscsygb/Texto-do-seu-par-grafo-20260215-004122-0000.png",
+            itens: ["Colocar o corporal", "Colocar a pala", "Colocar o sanguíneo", "Colocar a hóstia magna", "Colocar Patena"],
+            alerta: "Verifique se o conjunto do cálice está na cor do tempo litúrgico."
+        },
+        {
+            titulo: "🍷 Credência: Galhetas",
+            itens: ["Colocar vinho na galheta", "Colocar água na galheta"],
+            info: "Se não souber a quantidade certa, pergunte ao cerimoniário."
+        },
+        {
+            titulo: "💧 Credência: Lavabo",
+            itens: ["Encher a jarra com água", "Colocar a bacia", "Separar o manustérgio"],
+            info: "Dica: Se não souber a cor, olhe o 'Deus Conosco' ou o calendário no quadro."
+        },
+        {
+            titulo: "🥖 Âmbulas e Outros",
+            foto: "https://i.ibb.co/bMPGzrjy/4779aa46f2141e6804c5f3976fd246b0.jpg",
+            itens: ["Ver com o ministro quantas âmbulas", "Encher a jarra de água para o padre", "Separar o copo do padre", "Colocar a sineta no altar", "As velas estão com protetor"]
+        },
+        {
+            titulo: "✝️ Capela do Santíssimo",
+            itens: ["Galheta com água", "Sanguíneo", "Corporal", "Purificador", "Manustérgio"]
+        },
+        {
+            titulo: "📖 Coroinha do Leitor",
+            itens: ["Ler a leitura antes da missa", "Ler o evangelho antes da missa", "Verificar se os leitores já chegaram"]
+        },
+        {
+            titulo: "⏰ Sobrou Tempo? (30 min antes)",
+            itens: ["Aguardar na salinha", "Vestir a túnica (faltando 15 min)", "Conferir o altar novamente", "Tirar dúvidas com o cerimoniário"],
+            alerta: "Regra de ouro: Pergunte sempre ao cerimoniário. Não espere chegar em cima da hora."
+        }
+    ];
+
+    function abrirSecao(tipo) {
+        document.getElementById('pagina-inicial').classList.add('hidden');
+        
+        if(tipo === 'checklist') {
+            document.getElementById('secao-checklist').classList.remove('hidden');
+            renderizarChecklist();
+        } else {
+            document.getElementById('secao-dicionario').classList.remove('hidden');
+        }
+        window.scrollTo(0,0);
+    }
+
+    function voltarInicio() {
+        document.getElementById('secao-checklist').classList.add('hidden');
+        document.getElementById('secao-dicionario').classList.add('hidden');
+        document.getElementById('pagina-inicial').classList.remove('hidden');
+    }
+
+    function renderizarChecklist() {
+        const div = document.getElementById('conteudo-checklist');
+        div.innerHTML = bancoDadosChecklist.map(secao => `
+            <div class="secao-titulo">${secao.titulo}</div>
+            <div class="card-check">
+                ${secao.foto ? `
+                    <span class="legenda-foto">Como arrumar:</span>
+                    <img src="${secao.foto}" class="img-instrucao">
+                ` : ''}
+                ${secao.fotos ? secao.fotos.map(f => `
+                    <span class="legenda-foto">Onde olhar:</span>
+                    <img src="${f}" class="img-instrucao">
+                `).join('') : ''}
+                ${secao.itens.map(item => `
+                    <label class="item-check">
+                        <input type="checkbox">
+                        <span>${item}</span>
+                    </label>
+                `).join('')}
+                ${secao.info ? `<div class="box-info">📌 <strong>Dica:</strong> ${secao.info}</div>` : ''}
+                ${secao.alerta ? `<div class="box-alerta">⚠️ <strong>Atenção:</strong> ${secao.alerta}</div>` : ''}
+            </div>
+        `).join('');
+    }
+</script>
+
+</body>
+</html>
